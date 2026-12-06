@@ -72,10 +72,15 @@ A local web demo of the two-stage system (no extra packages; Python's standard-l
 python -m src.demo_app
 ```
 
-Open http://127.0.0.1:7860, pick a validation example or upload a PRE/POST image pair (same size, sides a
-multiple of 32; xBD images are 1024×1024) and get the damage map. Settings are the ones frozen in the
-Phase 6 protocol (U-Net threshold 0.9, split erosion 4, ResNet34 early fusion classifier). The server listens
-on 127.0.0.1 only.
+Open http://127.0.0.1:7860 and pick any image of the xBD test split from the thumbnail grid (an optional
+disaster filter and sorting by building count help to find one; nothing runs until you press the button), or
+upload your own PRE/POST pair (same size, sides a multiple of 32; xBD images are 1024×1024). For a test image
+the page shows the PRE image, the labelled ground-truth damage and the prediction side by side, with building
+counts per class. Settings are the ones frozen in the Phase 6 protocol (U-Net threshold 0.9, split erosion 4,
+ResNet34 early fusion classifier). The server listens on 127.0.0.1 only.
+
+Test images are used here for qualitative inspection only: the frozen models run on the single image you pick,
+no metric is computed or stored, and the one-shot Phase 6 test results are not affected.
 
 Required local files (not in git):
 
@@ -83,11 +88,10 @@ Required local files (not in git):
 | ---- | ---- |
 | U-Net checkpoint (Phase 5) | `results/phase5_unet_resnet34_seed42_w4/best.pth` |
 | Damage classifier checkpoint (Phase 4) | `results/phase4_final_resnet34_focal_seed42_w4/best.pth` |
-| Original images for the built-in examples | `data/train/images/<image id>_pre_disaster.png` and `_post_disaster.png` (xBD train archive) |
+| xBD test images and labels | `data/test/images/` and `data/test/labels/` (xBD test archive); the list comes from `splits/standard/test_images.txt` |
 
-If a checkpoint is missing, the demo stops at startup and lists the missing paths. If the example images are
-missing, the demo still starts: unavailable examples are hidden from the list and uploading your own pair keeps
-working.
+If a checkpoint is missing, the demo stops at startup and lists the missing paths. If the test images are
+missing, the demo still starts and uploading your own pair keeps working.
 
 ## Team
 
